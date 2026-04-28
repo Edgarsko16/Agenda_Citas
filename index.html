@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda Logopedia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Panel de control">
+        <div class="brand">
+          <div class="brand-mark">
+            <img src="assets/logo.png" alt="Rebeca Ramos Carballo" />
+          </div>
+          <div>
+            <p>Rebeca Ramos Carballo</p>
+            <span>Logopeda</span>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Nueva cita</h2>
+            <span id="editingLabel">Reserva rapida</span>
+          </div>
+
+          <form id="appointmentForm" class="appointment-form">
+            <input type="hidden" id="appointmentId" />
+
+            <label>
+              Paciente
+              <input id="clientName" name="clientName" type="text" placeholder="Nombre del paciente" required />
+            </label>
+
+            <label>
+              Telefono
+              <input id="clientPhone" name="clientPhone" type="tel" placeholder="600 000 000" />
+            </label>
+
+            <label>
+              Servicio
+              <select id="service" name="service" required>
+                <option value="Primera visita">Primera visita - 60 min</option>
+                <option value="Sesion de logopedia">Sesion de logopedia - 45 min</option>
+                <option value="Evaluacion">Evaluacion - 75 min</option>
+                <option value="Seguimiento">Seguimiento - 30 min</option>
+                <option value="Consulta online">Consulta online - 45 min</option>
+              </select>
+            </label>
+
+            <div class="form-row">
+              <label>
+                Fecha
+                <input id="date" name="date" type="date" required />
+              </label>
+              <label>
+                Hora
+                <input id="time" name="time" type="time" min="09:00" max="20:00" step="900" required />
+              </label>
+            </div>
+
+            <label>
+              Profesional
+              <input id="stylist" name="stylist" type="text" value="Rebeca Ramos Carballo" readonly />
+            </label>
+
+            <label>
+              Notas
+              <textarea id="notes" name="notes" rows="3" placeholder="Motivo de consulta, edad, observaciones..."></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Guardar cita</button>
+              <button class="ghost-button" id="cancelEdit" type="button" hidden>Cancelar</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="stats-grid" aria-label="Resumen">
+          <div>
+            <strong id="todayCount">0</strong>
+            <span>Hoy</span>
+          </div>
+          <div>
+            <strong id="weekCount">0</strong>
+            <span>Semana</span>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Calendario de consultas</p>
+            <h1 id="weekTitle">Agenda semanal</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="prevWeek" type="button" aria-label="Semana anterior" title="Semana anterior">
+              <span aria-hidden="true">&#8592;</span>
+            </button>
+            <button class="secondary-button" id="todayButton" type="button">Hoy</button>
+            <button class="icon-button" id="nextWeek" type="button" aria-label="Semana siguiente" title="Semana siguiente">
+              <span aria-hidden="true">&#8594;</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="toolbar" aria-label="Filtros">
+          <label class="search-box">
+            <span aria-hidden="true">&#8981;</span>
+            <input id="searchInput" type="search" placeholder="Buscar paciente, telefono o servicio" />
+          </label>
+
+          <label>
+            Tipo de consulta
+            <select id="serviceFilter">
+              <option value="all">Todos</option>
+              <option value="Primera visita">Primera visita</option>
+              <option value="Sesion de logopedia">Sesion de logopedia</option>
+              <option value="Evaluacion">Evaluacion</option>
+              <option value="Seguimiento">Seguimiento</option>
+              <option value="Consulta online">Consulta online</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="calendar-wrap" aria-label="Calendario semanal">
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </section>
+
+        <section class="list-panel">
+          <div class="panel-heading">
+            <h2>Proximas citas</h2>
+            <span id="listCount">0 citas</span>
+          </div>
+          <div id="appointmentList" class="appointment-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="appointmentCardTemplate">
+      <article class="appointment-card">
+        <div class="card-time"></div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3></h3>
+            <span class="service-pill"></span>
+          </div>
+          <p class="card-meta"></p>
+          <p class="card-notes"></p>
+          <div class="card-actions">
+            <button class="text-button edit-button" type="button">Editar</button>
+            <button class="text-button danger-button delete-button" type="button">Eliminar</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
